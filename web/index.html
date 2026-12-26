@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DataLens 数镜 · 门店周会</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f4;color:#142f35;font:16px/1.65 "Microsoft YaHei",sans-serif}header{display:flex;align-items:center;justify-content:space-between;background:#102d32;color:white;padding:18px 5%;flex-wrap:wrap;gap:12px}strong{letter-spacing:1px;font-size:21px}strong:before{content:"◉";color:#55e3b1;margin-right:10px}a{color:#08775e;text-decoration:none}nav a{color:#ccdcda;margin-right:16px;font-size:14px}main{max-width:940px;margin:5vh auto;padding:0 18px}section{background:white;padding:24px;border-radius:16px;border:1px solid #dde7e4;margin-bottom:16px}h1,h2,p{margin:0 0 14px}h2{font-size:19px}small,label{color:#567275}label{display:block;margin:8px 0}button,input,select{font:inherit;padding:10px 14px;border:1px solid #cadbd8;border-radius:9px;background:white;color:inherit;margin:4px 4px 4px 0;max-width:100%}button{cursor:pointer;background:#006d57;color:white;border:none;font-weight:bold}button:hover{filter:brightness(1.15)}button.alt{color:#08604f;background:#e5f4ef}button:disabled{opacity:.45;cursor:default}output{display:block;color:#a13723;white-space:pre-wrap}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-variant-numeric:tabular-nums}b{color:#007457;font-size:24px}#amount{font-size:clamp(30px,6vw,54px);font-weight:700;line-height:1.4}#board{height:60vh}body.screen{background:#0b242b;color:white}body.screen main{max-width:1200px;text-align:center}body.screen small{color:#9dc8c4}#code{color:#68efbc;font-size:clamp(44px,10vw,112px);letter-spacing:.12em}body.phone main,body.device main{max-width:560px}summary{cursor:pointer}details{margin:10px 0}#notice{margin-bottom:12px}body.screen output{color:#ffbfa6}
+</style>
+<header><strong>DataLens 数镜</strong><nav><a href="/">周报管理</a><a href="/assets/weekly.html" target="_blank" rel="noopener">数镜 2.0</a><a href="?device" target="_blank" rel="noopener">文字模拟</a><a href="?phone" target="_blank" rel="noopener">手机核对</a><a href="?screen" target="_blank" rel="noopener">会议屏 ↗</a></nav></header>
+<main><output id="notice"></output>
+<div id="admin" hidden>
+<h1>门店周会</h1>
+<section><h2>管理登录</h2><input id="secret" type="password" placeholder="启动窗口中的管理密钥"><button id="login">连接服务器</button><small id="summary"></small></section>
+<section><h2>01　试算周报</h2><a href="/sample.xlsx">下载虚构周报样表 ↓</a><p><input type="file" id="file" accept=".xlsx"><select id="basis"><option value="">确认实收口径</option><option>未扣退款</option><option>已扣退款</option></select></p>
+<details><summary>自定义列名 · 留空自动匹配</summary><div id="mapping"></div><small>金额列默认元，万元列请加（万元）。周一填写日期。</small></details>
+<button id="demo" class="alt">用样表试算</button><button id="trial">试算文件</button><pre id="result"></pre><button id="save" hidden>确认替换周报并结束旧会议</button></section>
+<section><h2>02　授权公开指标</h2><p>本场仅允许一种口径，防止通过差额推算退款。重新开会将撤销旧凭据。</p><select id="allow"><option>净额</option><option>实收</option><option value="">仅私查</option></select><button id="start">新建会议</button><button id="end" class="alt">结束并清屏</button><p>私人入会码　<b id="joinCode">—</b></p><small>手机核对页输入私人入会码，再输入会议屏上的六位码。点击“数镜 2.0”，在下方批准眼镜连接。文字模拟会替换现有眼镜连接。</small></section>
+</div>
+<section id="glasses" hidden><h2>03　连接 Rokid 眼镜</h2><p>进入「数镜周报」，输入眼镜显示的六位码。批准后将替换原眼镜或模拟页的连接。</p><input id="glassesCode" inputmode="numeric" maxlength="6" placeholder="眼镜配对码"><button id="approveGlasses">批准眼镜入会</button><output id="glassesResult"></output></section>
+<div id="screen" hidden><small>周会屏 A　 /　 DataLens</small><h1 id="title">等待手机配对</h1><div id="code"></div><button id="renew">申请配对码</button><div id="board"></div></div>
+<div id="remote" hidden><h1 id="heading"></h1><section id="gate"><input id="key" placeholder="私人入会码"><button id="enter">加入会议</button></section>
+<section id="phone" hidden><h2>周会屏 A</h2><input id="pin" inputmode="numeric" placeholder="屏幕上的六位码"><button id="pair">批准配对</button><p id="paired"></p></section>
+<section id="relay" hidden><h2>向眼镜发送问题</h2>
+<p><small>按下录音后最多采集 5 秒。音频仅发往当前周报服务器识别，不写入数据库。也可直接打字。</small></p>
+<button id="speak" class="alt">开始录音</button><button id="stopAudio" hidden>结束并识别</button><button id="discard" hidden class="alt">放弃</button>
+<p id="speechStatus" role="status"></p>
+<input id="utterance" maxlength="40" placeholder="河西店这周实收多少" style="width:100%">
+<button id="relaySend">发送到眼镜</button><p id="relayNote" role="status"></p></section>
+<section id="device" hidden><h2>个人查数</h2><input id="question" value="河西店这周实收多少"><button id="ask">查询</button><p><button class="alt" id="net">扣掉退款呢</button><button class="alt" id="east">那东湖呢</button></p><small>输入模拟语音识别文本。这里只查询本场周报。</small></section>
+<section id="preview" hidden><small id="label"></small><div id="amount"></div><pre id="detail"></pre><b id="state"></b><p></p><button id="prepare" hidden>准备展示</button><div id="actions" hidden><button id="confirm">确认展示到周会屏 A</button><button id="cancel" class="alt">取消</button></div><button id="back" class="alt" hidden>返回首页</button></section></div>
+</main><script src="/assets/client.js"></script><script src="/assets/voice.js"></script><script src="/assets/app.js"></script></html>

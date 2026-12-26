@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数镜周报 · 交互预览</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1416;color:#eef6f3;font:16px 'Microsoft YaHei',sans-serif}
+main{width:min(520px,96%);margin:6vh auto}header,nav{display:flex;justify-content:space-between;align-items:center}
+header{margin-bottom:24px}a{color:#9ed9c5;text-decoration:none}small,p{color:#a5bab7;line-height:1.75}
+#deviceFrame{width:100%;background:black;border-radius:22px;border:1px solid #324d47;display:grid;place-items:center;overflow:hidden}
+#surface{width:480px;height:352px;transform-origin:top left}view,text{display:block;white-space:pre}
+nav{gap:6px;margin:18px 0}button{border:1px solid #42635b;background:#182c2a;color:white;cursor:pointer;padding:12px 0;border-radius:10px;flex:1;font:inherit}button:hover{background:#224339}button:active{background:#37544b}
+</style>
+<main><header><strong>DataLens　/　数镜周报</strong><a href="/" target="_blank" rel="noopener">管理会议 ↗</a></header>
+<div id="deviceFrame"><div id="viewport"><div id="surface"></div></div></div>
+<nav><button data-key="ArrowUp">后滑 ↑</button><button data-key="ArrowDown">前滑 ↓</button><button data-key="Enter">单击 ↵</button><button data-key="Backspace">双击 ⌫</button></nav>
+<small>480 × 352　·　浏览器交互预览　·　使用当前会议</small>
+<p>在管理页批准眼镜码。前滑查实收，再前滑看净额。双击进入追问，前滑查看变化拆解。可用右侧对应的键盘按键操作。</p>
+<a href="/?phone" target="_blank" rel="noopener">手机核对 ↗</a>　　 <a href="/?screen" target="_blank" rel="noopener">会议屏 ↗</a></main>
+<script src="mount.js"></script><script src="weekly.js"></script></html>
