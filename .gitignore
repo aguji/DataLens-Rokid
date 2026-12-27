@@ -14,5 +14,4 @@ __pycache__/
 .datalens/
 models/
 aiui/cloud/
-aiui/weekly_standalone/
 aiui/store_system/

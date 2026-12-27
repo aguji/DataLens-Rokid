@@ -2,6 +2,12 @@
 
 这个仓库专用于短时演示。只使用内置的河西、东湖虚构周报。原 store_system 和本地完整版独立保留。
 
+## AIUI 眼镜端源码
+
+[独立周报工程](aiui/weekly_standalone/) 的入口是 [pages/report.ink](aiui/weekly_standalone/pages/report.ink)。请在独立测试项目中使用，保留原来的 storesystem 八页工程。
+
+仓库中的周报默认连接 `http://127.0.0.1:8765`。真机上的这个地址指向眼镜自身。云端联调请按下方第 5 步生成带 HTTPS 地址的压缩包。修改页面时编辑 `aiui/report.template` 和 `web/client.js`，再运行 `python aiui/build.py` 更新本地版。
+
 ## 启动
 
 1. 在私有仓库中创建 2 核 Codespace，先核对剩余免费用量。开发容器安装依赖并运行后端测试。如果自动构建中断，执行 `python -m pip install -r requirements.txt`。
