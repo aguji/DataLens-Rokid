@@ -1,0 +1,18 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/alerts/alerts",
+    "pages/stores/stores",
+    "pages/store-trend/store-trend",
+    "pages/employees/employees",
+    "pages/employee-trend/employee-trend",
+    "pages/orders/orders",
+    "pages/order-detail/order-detail"
+  ],
+  "window": {
+    "navigationBarTitleText": "门店经营分析",
+    "navigationBarBackgroundColor": "#000000",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#000000"
+  }
+}

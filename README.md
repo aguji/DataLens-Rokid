@@ -4,6 +4,10 @@
 
 ## AIUI 眼镜端源码
 
+[storesystem 八页源码](aiui/storesystem/) 来自 Studio 文件和分段粘贴的代码。运行 `python aiui/build.py` 会在 `aiui/` 生成八页备份 `storesystem-original.zip` 和九页整包 `storesystem-weekly.zip`。九页版首页第一项进入数镜周报。下方第 5 步会在 `aiui/cloud/` 生成真机用的同名整包，请在新项目中测试。
+
+原八页保留模拟数据，配置为空时不会请求 Flask。只有新增周报连接 DataLens FastAPI，两个模块的门店和金额相互独立。
+
 [独立周报工程](aiui/weekly_standalone/) 的入口是 [pages/report.ink](aiui/weekly_standalone/pages/report.ink)。请在独立测试项目中使用，保留原来的 storesystem 八页工程。
 
 仓库中的周报默认连接 `http://127.0.0.1:8765`。真机上的这个地址指向眼镜自身。云端联调请按下方第 5 步生成带 HTTPS 地址的压缩包。修改页面时编辑 `aiui/report.template` 和 `web/client.js`，再运行 `python aiui/build.py` 更新本地版。
