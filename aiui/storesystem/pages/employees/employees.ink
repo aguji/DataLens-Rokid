@@ -90,15 +90,6 @@ export default {
     }
   },
 
-  onKeyUp(event) {
-    const code = event.code
-    const phase = this.data.phase
-    if (phase !== 'loaded' && phase !== 'error') return
-    if (code === 'ArrowUp' || code === 'ArrowDown' || code === 'Enter') {
-      event.preventDefault()
-    }
-  },
-
   onRetry() {
     this.loadData()
   },

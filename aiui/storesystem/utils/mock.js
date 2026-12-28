@@ -63,7 +63,7 @@ const mockBusinessAlerts = {
       level: 'high',
       alert_type: 'HIGH_REFUND_RATIO',
       target_type: 'store',
-      target_id: 3,
+      target_id: 2,
       target_name: '杭州西湖店',
       message: '退款率偏高，建议核查退换货流程',
       metric_value: 12.5,
@@ -73,7 +73,7 @@ const mockBusinessAlerts = {
       level: 'high',
       alert_type: 'LOW_NON_MOBILE_RATIO',
       target_type: 'store',
-      target_id: 3,
+      target_id: 2,
       target_name: '杭州西湖店',
       message: '非手机类目占比偏低，品类结构单一',
       metric_value: 11.2,
@@ -93,8 +93,8 @@ const mockBusinessAlerts = {
       level: 'medium',
       alert_type: 'HIGH_REFUND_RATIO',
       target_type: 'employee',
-      target_id: 12,
-      target_name: '张小敏',
+      target_id: 3,
+      target_name: '刘晓彤',
       message: '该员工退款率偏高，建议关注销售质量',
       metric_value: 9.8,
       threshold: 8,
@@ -103,8 +103,8 @@ const mockBusinessAlerts = {
       level: 'medium',
       alert_type: 'LOW_NON_MOBILE_RATIO',
       target_type: 'employee',
-      target_id: 18,
-      target_name: '王伟杰',
+      target_id: 7,
+      target_name: '吴俊杰',
       message: '该员工非手机类目占比偏低',
       metric_value: 14.5,
       threshold: 20,
@@ -131,6 +131,20 @@ const mockStoresRank = {
   meta: { elapsed_ms: 0, sql_source: 'mock', tables: ['mock'] },
 }
 // ---- Store Trend ----
+// 未提供历史的演示对象使用各自榜单的十二月值生成模拟月序列。
+function demoTrend(rows, field, id, known) {
+  const item = rows.find(row => row[field] === Number(id))
+  if (!item) return []
+  if (known) return known
+  return [7, 8, 9, 10, 11, 12].map(month => {
+    const ratio = month === 12 ? 1 : (73 + (month * (item.rank + 3)) % 26) / 100
+    const sales = Math.round(item.gmv * ratio * 100) / 100
+    const refund = Math.round(item.refund * ratio * 100) / 100
+    return { month: '2026-' + (month < 10 ? '0' : '') + month,
+      sales, refund, gmv: Math.round((sales - refund) * 100) / 100, order_count: Math.round(item.order_count * ratio) }
+  })
+}
+
 function mockStoreTrend(storeId) {
   const trends = {
     1: [
@@ -159,7 +173,7 @@ function mockStoreTrend(storeId) {
     ],
   }
   return {
-    data: trends[storeId] || trends[1],
+    data: demoTrend(mockStoresRank.data, 'store_id', storeId, trends[storeId]),
     meta: { elapsed_ms: 0, sql_source: 'mock', tables: ['mock'] },
   }
 }
@@ -201,7 +215,7 @@ function mockEmployeeTrend(employeeId) {
     ],
   }
   return {
-    data: trends[employeeId] || trends[1],
+    data: demoTrend(mockEmployeesRank.data, 'employee_id', employeeId, trends[employeeId]),
     meta: { elapsed_ms: 0, sql_source: 'mock', tables: ['mock'] },
   }
 }
@@ -267,87 +281,11 @@ function mockOrders(params) {
 
 // ---- Order Detail ----
 function mockOrderDetail(txType, id) {
-  if (txType === 'SALE') {
-    return {
-      data: {
-        transaction_type: 'SALE',
-        id: Number(id),
-        store_id: 1,
-        store_name: '上海南京路店',
-        store_code: 'SH001',
-        employee_id: 1,
-        employee_name: '李明华',
-        salesperson_name: '李明华',
-        salesperson_account: 'EMP001',
-        order_no: 'SA20261200' + (Number(id) % 100),
-        sa_order_no: 'SA20261200' + (Number(id) % 100),
-        od_order_no: 'OD20261200' + (Number(id) % 100),
-        platform_order_no: 'PF20261200' + (Number(id) % 100),
-        product_name: '小米15 Pro 256G',
-        product_sku: 'SKU-PH-001',
-        category: '手机',
-        category_l1: '手机',
-        category_l2: '智能手机',
-        quantity: 1,
-        amount: 5299.00,
-        actual_price: 5299.00,
-        original_price: 5499.00,
-        order_status: '已完成',
-        order_source: '线下门店',
-        order_type: '销售',
-        payment_method: '现金',
-        delivery_method: '自提',
-        transaction_time: '2026-12-20T14:30:00',
-        pay_time: '2026-12-20T14:28:00',
-        delivery_time: '2026-12-20T14:35:00',
-        month: '2026-12',
-        batch_id: 12,
-        sn: 'SN2026PH001',
-        barcode_69: '6901234567890',
-      },
-      meta: { elapsed_ms: 0, sql_source: 'mock' },
-    }
-  } else {
-    return {
-      data: {
-        transaction_type: 'REFUND',
-        id: Number(id),
-        store_id: 2,
-        store_name: '杭州西湖店',
-        store_code: 'HZ001',
-        employee_id: 3,
-        employee_name: '刘晓彤',
-        salesperson_name: '刘晓彤',
-        salesperson_account: 'EMP003',
-        order_no: 'RE20261200' + (Number(id) % 100),
-        sa_order_no: 'SA202612003',
-        return_order_no: 'RE20261200' + (Number(id) % 100),
-        platform_order_no: 'PF202612003',
-        product_name: 'Redmi K80 Pro',
-        product_sku: 'SKU-PH-002',
-        category: '手机',
-        category_l1: '手机',
-        category_l2: '智能手机',
-        quantity: -1,
-        amount: -2999.00,
-        refund_total: 2999.00,
-        return_status: '已退款',
-        return_type: '质量问题',
-        order_source: '线下门店',
-        transaction_time: '2026-12-20T10:00:00',
-        return_time: '2026-12-20T10:00:00',
-        original_pay_time: '2026-12-19T16:20:00',
-        month: '2026-12',
-        batch_id: 12,
-        sn: 'SN2026PH002',
-        barcode_69: '6901234567891',
-      },
-      meta: { elapsed_ms: 0, sql_source: 'mock' },
-    }
-  }
+  const result = mockOrders({ transaction_type: txType })
+  const row = result.data.rows.find(r => r.transaction_type === txType && r.id === Number(id))
+  return { data: row ? { ...row, product_sku: row.sku } : null, meta: result.meta }
 }
 
-// 导出所有 mock 函数和数据
 export {
   MOCK_MONTH,
   mockDashboardSummary,

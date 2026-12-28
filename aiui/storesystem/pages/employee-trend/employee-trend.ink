@@ -206,12 +206,6 @@ export default {
     // ArrowUp/ArrowDown 由 scroll-view 默认滚动处理
   },
 
-  onKeyUp(event) {
-    if (this.data.phase === 'error' && event.code === 'Enter') {
-      event.preventDefault()
-    }
-  },
-
   onRetry() {
     this.loadData()
   },

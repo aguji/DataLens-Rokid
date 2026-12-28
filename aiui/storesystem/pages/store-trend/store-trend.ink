@@ -27,7 +27,7 @@ export default {
   },
 
   onLoad(query) {
-    this.setData({ storeId: query.store_id || '' })
+    this.setData({ storeId: query.storeId || query.store_id || '' })
     this.loadData()
   },
 
@@ -207,13 +207,6 @@ export default {
     if (phase === 'empty') return
     // Backspace 不拦截，走默认 navigateBack
     // ArrowUp/ArrowDown 由 scroll-view 默认滚动处理
-  },
-
-  onKeyUp(event) {
-    // error 态 Enter 重试需阻止默认行为，避免与运行时激活冲突
-    if (this.data.phase === 'error' && event.code === 'Enter') {
-      event.preventDefault()
-    }
   },
 
   onRetry() {

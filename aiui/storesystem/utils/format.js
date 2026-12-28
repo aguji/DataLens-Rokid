@@ -29,7 +29,7 @@ export function formatPct(value) {
 }
 
 /**
- * 格式化整数（千分位）
+ * 四舍五入为整数字符串
  */
 export function formatInt(value) {
   if (value === null || value === undefined) return '--';

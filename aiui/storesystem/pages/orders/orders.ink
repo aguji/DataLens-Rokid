@@ -121,6 +121,8 @@ export default {
     if (phase !== 'loaded') return
 
     const mode = this.data.pageMode
+    // 按下时记录状态，松开时列表可能已经切到筛选页。
+    if (code === 'Backspace') this.listBack = mode === 'list'
 
     if (mode === 'filter') {
       this.handleFilterKey(code)
@@ -130,12 +132,8 @@ export default {
   },
 
   onKeyUp(event) {
-    // 页面接管全部按键的默认行为：
-    // ArrowUp/Down 移动选中项、Enter 切换值/跳详情、Backspace 确认/回筛选
-    const code = event.code
-    const phase = this.data.phase
-    if (phase !== 'loaded' && phase !== 'error') return
-    if (code === 'ArrowUp' || code === 'ArrowDown' || code === 'Enter' || code === 'Backspace') {
+    if (event.code === 'Backspace' && this.listBack) {
+      this.listBack = false
       event.preventDefault()
     }
   },

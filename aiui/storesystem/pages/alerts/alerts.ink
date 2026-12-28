@@ -6,7 +6,6 @@
 
 <script setup>
 import { fetchBusinessAlerts } from '../../utils/api.js'
-import { formatPct } from '../../utils/format.js'
 
 function isMockMode() {
   return typeof globalThis !== 'undefined' && globalThis.__USING_MOCK === true

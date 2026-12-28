@@ -1,3 +1,4 @@
+import wx from 'wx'
 import { API_BASE } from './config.js'
 import {
   mockDashboardSummary,
@@ -24,7 +25,7 @@ function hasRemoteApi() {
 }
 
 /**
- * 统一 fetch 封装：超时 + 错误处理
+ * 统一 wx.request 封装：超时 + 错误处理
  * 返回 { data, meta } 或抛出 Error（含 message）
  */
 async function apiGet(path, params = {}) {
@@ -43,33 +44,29 @@ async function apiGet(path, params = {}) {
     }
   }
 
-  const controller = new AbortController()
-  const timer = setTimeout(function() { controller.abort() }, TIMEOUT_MS)
-  try {
-    const res = await fetch(fullUrl, { signal: controller.signal })
-    const json = await res.json()
-    if (!res.ok) {
-      var msg = (json && (json.error || json.message)) || ('请求失败: ' + res.status)
-      throw new Error(msg)
-    }
-    // 远程 API 成功，关闭演示标记
-    globalThis.__USING_MOCK = false
-    return json
-  } catch (err) {
-    if (err && err.name === 'AbortError') {
-      throw new Error('请求超时（8s），请检查网络或服务器状态')
-    }
-    if (err && err.message) throw err
-    throw new Error('网络请求失败')
-  } finally {
-    clearTimeout(timer)
-  }
+  return new Promise((resolve, reject) => {
+    wx.request({
+      url: fullUrl, method: 'GET', timeout: TIMEOUT_MS,
+      success(res) {
+        try {
+          const body = typeof res.data === 'string' ? JSON.parse(res.data) : res.data
+          if (res.statusCode < 200 || res.statusCode >= 300 || !body || !('data' in body)) {
+            throw new Error('接口响应异常 ' + res.statusCode)
+          }
+          globalThis.__USING_MOCK = false
+          resolve(body)
+        } catch (err) { reject(err) }
+      },
+      fail(err) { reject(new Error((err && err.errMsg) || '网络请求失败')) },
+    })
+  })
+
 }
 
 /**
  * 带模拟数据 fallback 的 API 调用
  * - API_BASE 为空（未配置远程地址）→ 直接使用 mock 数据
- * - API_BASE 非空 → 先尝试远程 fetch，失败时 fallback 到 mock 数据
+ * - API_BASE 非空 → 先尝试远程 wx.request，失败时 fallback 到 mock 数据
  */
 async function apiGetWithMock(path, params, mockFn) {
   // 没有配置远程地址，直接用 mock
@@ -82,7 +79,7 @@ async function apiGetWithMock(path, params, mockFn) {
     return mockResult
   }
 
-  // 有远程地址，先尝试 fetch
+  // 有远程地址，先尝试 wx.request
   try {
     return await apiGet(path, params)
   } catch (err) {
