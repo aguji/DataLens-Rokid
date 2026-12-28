@@ -32,11 +32,35 @@ if(role==='admin'){
     const a=await api('/admin')
     show('glasses',!!a.join)
     put('glassesResult','')
-    put('summary',a.report.week?' 当前周起始 '+a.report.week+' · '+a.report.count+' 行':' 已连接，等待导入')
+    put('summary',a.report?.week?' 登录成功 · 当前周起始 '+a.report.week+' · '+a.report.count+' 行':' 登录成功，等待导入')
     put('joinCode',a.join||'—')
     if(a.public)$('allow').value=a.public[0]||''
   }
-  click('login',()=>{lens.authorize($('secret').value.trim());$('secret').value='';return refresh()})
+  $('summary').setAttribute('role','status')
+  $('summary').style.color='#08775e'
+  $('secret').oninput=()=>{$('login').textContent='连接服务器'}
+  $('secret').onkeydown=e=>{if(e.key==='Enter')$('login').click()}
+  click('login',async()=>{
+    const key=$('secret').value.trim()
+    if(!key){
+      if(!$('summary').textContent)put('notice','请先输入管理密钥')
+      $('secret').focus()
+      return
+    }
+    $('secret').disabled=true
+    $('secret').value=''
+    put('summary',' 正在连接…')
+    show('glasses',false)
+    put('joinCode','—')
+    lens.authorize(key)
+    try{await refresh();$('login').textContent='已连接'}
+    catch(e){
+      lens.authorize('')
+      $('login').textContent='重新连接'
+      put('summary','')
+      throw e
+    }finally{$('secret').disabled=false}
+  })
   click('approveGlasses',async()=>{
     put('glassesResult','')
     await api('/device/approve',{code:$('glassesCode').value.trim()})
