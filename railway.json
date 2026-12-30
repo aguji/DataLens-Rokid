@@ -1,0 +1,8 @@
+{
+  "$schema": "https://railway.com/railway.schema.json",
+  "deploy": {
+    "startCommand": "python railway_demo.py",
+    "healthcheckPath": "/healthz",
+    "healthcheckTimeout": 90
+  }
+}
